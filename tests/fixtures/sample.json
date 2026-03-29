@@ -1,0 +1,6 @@
+{
+  "feature": "Login",
+  "scenarios": [
+    { "name": "Valid login", "steps": ["open app", "tap login"], "expected": "home screen" }
+  ]
+}

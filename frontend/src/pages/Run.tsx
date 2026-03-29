@@ -2,7 +2,8 @@
 import { useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
-import { connectRunWs, WsMessage } from "@/lib/ws";
+import { connectRunWs } from "@/lib/ws";
+import type { WsMessage } from "@/lib/ws";
 import { useAppStore } from "@/store";
 import type { TestCase } from "@/lib/api";
 

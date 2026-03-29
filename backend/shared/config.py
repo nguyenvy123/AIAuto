@@ -11,6 +11,9 @@ class Settings(BaseSettings):
     app_host: str = "localhost"
     app_port: int = 8000
     data_dir: str = "./data"
+    openai_proxy_url: str = ""
+    openai_proxy_key: str = ""
+    openai_proxy_model: str = "claude-sonnet-4-6"
 
     class Config:
         env_file = ".env"

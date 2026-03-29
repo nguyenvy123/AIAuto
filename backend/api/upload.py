@@ -16,11 +16,13 @@ PARSERS = {".docx": parse_docx, ".xlsx": parse_xlsx, ".json": parse_json}
 
 @router.post("/upload")
 async def upload_file(request: Request, file: UploadFile = File(...), doc_type: str = Form(...)):
+    import logging
+    logging.warning(f"[upload] filename={file.filename!r} doc_type={doc_type!r} content_type={file.content_type!r}")
     ext = os.path.splitext(file.filename)[1].lower()
     if ext not in ALLOWED_EXTENSIONS:
-        raise HTTPException(400, f"Unsupported file type: {ext}. Allowed: {', '.join(ALLOWED_EXTENSIONS)}")
+        raise HTTPException(400, f"Unsupported file type: {ext!r}. Allowed: {', '.join(ALLOWED_EXTENSIONS)}")
     if doc_type not in ("gdd", "test_plan", "test_spec", "config"):
-        raise HTTPException(400, f"Invalid doc_type: {doc_type}")
+        raise HTTPException(400, f"Invalid doc_type: {doc_type!r}")
 
     save_path = os.path.join(settings.data_dir, "input", f"{new_id()}{ext}")
     with open(save_path, "wb") as f:
